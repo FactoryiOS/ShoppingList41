@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "a_.png",
+      "filename" : "a.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "a_ 1.png",
+      "filename" : "a_1.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "a_ 2.png",
+      "filename" : "a_2.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

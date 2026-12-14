@@ -14,17 +14,26 @@ struct SLIconSelector: View {
     }
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 12) {
-            ForEach(icons) { icon in
-                SLIconCell(
-                    icon: icon,
-                    isSelected: icon == selection,
-                    selectionColor: selectionColor
-                ) {
-                    selection = icon
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Выберите дизайн")
+                .font(SLFonts.callout)
+                .foregroundStyle(Color(.slPrimaryText))
+
+            LazyVGrid(columns: columns, spacing: 12) {
+                ForEach(icons) { icon in
+                    SLIconCell(
+                        icon: icon,
+                        isSelected: icon == selection,
+                        selectionColor: selectionColor
+                    ) {
+                        selection = icon
+                    }
                 }
             }
         }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.slCardBackground), in: RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - Constants

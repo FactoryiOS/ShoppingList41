@@ -8,7 +8,7 @@ struct SLIconSelector: View {
 
     private var columns: [GridItem] {
         Array(
-            repeating: GridItem(.fixed(48), spacing: 8),
+            repeating: GridItem(.flexible(), spacing: 8),
             count: columnsCount
         )
     }
@@ -54,6 +54,7 @@ struct SLIconSelector: View {
             Button(action: action) {
                 Circle()
                     .fill(isSelected ? selectionColor : Color(.slIconBackground))
+                    .aspectRatio(1, contentMode: .fit)
                     .overlay {
                         Image(icon.rawValue)
                             .resizable()
@@ -82,6 +83,5 @@ struct SLIconSelector: View {
     @Previewable @State var selection: SLIcon = .cart
     SLIconSelector(selection: $selection, selectionColor: Color(.slBlue))
         .padding()
-        .background(Color(.slBackground))
-        .preferredColorScheme(.dark)
+        .background(Color(.slBackground)).preferredColorScheme(.dark)
 }

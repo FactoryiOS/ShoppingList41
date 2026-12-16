@@ -53,7 +53,7 @@ struct ColorSelector: View {
                     .overlay {
                         if isSelected {
                             Circle()
-                                .strokeBorder(Color(.slPressed), lineWidth: 2)
+                                .strokeBorder(Color(.slTurquoise), lineWidth: 2)
                                 .padding(-6)
                         }
                     }

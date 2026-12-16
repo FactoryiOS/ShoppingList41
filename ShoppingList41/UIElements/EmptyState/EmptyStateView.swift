@@ -13,43 +13,62 @@ enum EmptyStateType {
     case emptyLists
     case emptyProducts
     
-    var imageName: String {
+    var imageName: ImageResource {
         switch self {
-        case .emptyLists:
-            return "emptyListsIllustration2"
-        case .emptyProducts:
-            return "emptyProductsIllustration"
+        case .emptyLists: .emptyListsIllustration2
+        case .emptyProducts: .emptyProductsIllustration
         }
     }
     
     var title: String {
-        switch self {
-        case .emptyLists, .emptyProducts:
-            return "Давайте спланируем покупки!"
-        }
+        "Давайте спланируем покупки!"
     }
     
     var subtitle: String {
         switch self {
         case .emptyLists:
-            return "Создайте свой первый список"
+            "Создайте свой первый список"
         case .emptyProducts:
-            return "Начните добавлять товары"
+            "Начните добавлять товары"
         }
     }
     
+    /// Доля ширины экрана, которую занимает иллюстрация.
     var imageWidthFraction: CGFloat {
         switch self {
         case .emptyLists:
-            return 0.74
+            Self.emptyListsImageWidthFraction
         case .emptyProducts:
-            return 0.85
+            Self.emptyProductsImageWidthFraction
         }
     }
+    
+    // MARK: - Layout Constants
+    
+    /// Ширина макета Figma, для которого подобраны размеры иллюстраций (pt).
+    private static let figmaDesignWidth: CGFloat = 375
+    
+    /// Ширина иллюстрации пустого списка списков из Figma (pt).
+    private static let emptyListsImageWidth: CGFloat = 277
+    
+    /// Ширина иллюстрации пустого списка товаров из Figma (pt).
+    private static let emptyProductsImageWidth: CGFloat = 343
+    
+    /// Доля ширины экрана для иллюстрации пустого списка списков: `277 / 375 ≈ 0.74`.
+    private static let emptyListsImageWidthFraction: CGFloat =
+    emptyListsImageWidth / figmaDesignWidth
+    
+    /// Доля ширины экрана для иллюстрации пустого списка товаров.
+    ///
+    /// В Figma ширина картинки — `343pt` при макете `375pt` (≈ `0.91`),
+    /// но при горизонтальных отступах `24pt` с каждой стороны
+    /// картинка не помещается в доступную ширину (`375 - 48 = 327pt`).
+    /// Поэтому значение ограничено `0.85` (что даёт `375 * 0.85 = 318.75pt`).
+    private static let emptyProductsImageWidthFraction: CGFloat = 0.85
 }
 
 // MARK: - View
-
+/// Переиспользуемый плейсхолдер для пустых состояний экрана.
 struct EmptyStateView: View {
     let type: EmptyStateType
     
@@ -65,13 +84,13 @@ struct EmptyStateView: View {
             
             Text(type.title)
                 .font(SLFonts.title3)
-                .foregroundStyle(Color("SLPrimaryText"))
+                .foregroundStyle(Color(.slPrimaryText))
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 4)
             
             Text(type.subtitle)
                 .font(SLFonts.body)
-                .foregroundStyle(Color("SLPrimaryText"))
+                .foregroundStyle(Color(.slPrimaryText))
                 .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 24)
@@ -83,24 +102,24 @@ struct EmptyStateView: View {
 
 #Preview("Пустые списки — светлая") {
     EmptyStateView(type: .emptyLists)
-        .background(Color("SLBackground"))
+        .background(Color(.slBackground))
         .preferredColorScheme(.light)
 }
 
 #Preview("Пустые списки — темная") {
     EmptyStateView(type: .emptyLists)
-        .background(Color("SLBackground"))
+        .background(Color(.slBackground))
         .preferredColorScheme(.dark)
 }
 
 #Preview("Пустые товары — светлая") {
     EmptyStateView(type: .emptyProducts)
-        .background(Color("SLBackground"))
+        .background(Color(.slBackground))
         .preferredColorScheme(.light)
 }
 
 #Preview("Пустые товары — темная") {
     EmptyStateView(type: .emptyProducts)
-        .background(Color("SLBackground"))
+        .background(Color(.slBackground))
         .preferredColorScheme(.dark)
 }

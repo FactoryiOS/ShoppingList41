@@ -29,7 +29,7 @@ struct ListItemCell: View {
     private var iconView: some View {
         ZStack {
             Circle()
-                .fill(Color(item.color))
+                .fill(Color(item.color.color))
                 .frame(width: 48, height: 48)
             
             Image(item.icon.imageResource)

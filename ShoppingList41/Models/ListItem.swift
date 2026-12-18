@@ -12,7 +12,7 @@ struct ListItem: Identifiable, Equatable, Sendable {
     let id: UUID
     let title: String
     let icon: SLIcon
-    let color: ColorResource
+    let color: ColorOption
     let completedCount: Int
     let totalCount: Int
     
@@ -30,7 +30,7 @@ extension ListItem {
         id: UUID(),
         title: "Новый год",
         icon: .calendarNumber,
-        color: .slBlue,
+        color: .blue,
         completedCount: 10,
         totalCount: 20
     )

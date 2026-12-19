@@ -21,53 +21,61 @@ struct MyListsView: View {
                 Color(.slBackground)
                     .ignoresSafeArea()
                 
-                if observed.isEmpty {
-                    emptyStateView
-                } else {
-                    listsView
+                VStack(spacing: 0) {
+                    headerView
+                    
+                    if observed.isEmpty {
+                        EmptyStateView(type: .emptyLists)
+                    } else {
+                        listsView
+                    }
+                    
+                    createListButton
                 }
             }
-            .navigationTitle("Мои списки")
-            .navigationBarTitleDisplayMode(.large)
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
     
     // MARK: - Subviews
     
-    private var emptyStateView: some View {
-        VStack(spacing: 0) {
-            EmptyStateView(type: .emptyLists)
-            createListButton
+    private var headerView: some View {
+        HStack {
+            Text("Мои списки")
+                .font(SLFonts.largeTitle)
+                .fontWeight(.bold)
+                .foregroundStyle(Color(.slPrimaryText))
+            
+            Spacer()
         }
+        .padding(.horizontal, 16)
+        .padding(.top, 5)
     }
     
     private var listsView: some View {
-        VStack(spacing: 0) {
-            List {
-                ForEach(observed.lists) { item in
-                    ListItemCell(item: item)
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
-                        .listRowInsets(
-                            EdgeInsets(
-                                top: 4,
-                                leading: 16,
-                                bottom: 4,
-                                trailing: 16
-                            )
+        List {
+            ForEach(observed.lists) { item in
+                ListItemCell(item: item)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(
+                        EdgeInsets(
+                            top: 6,
+                            leading: 16,
+                            bottom: 6,
+                            trailing: 16
                         )
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            deleteSwipeButton(for: item)
-                            duplicateSwipeButton(for: item)
-                            editSwipeButton(for: item)
-                        }
-                }
+                    )
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        deleteSwipeButton(for: item)
+                        duplicateSwipeButton(for: item)
+                        editSwipeButton(for: item)
+                    }
             }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            
-            createListButton
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .contentMargins(.top, 25, for: .scrollContent)
     }
     
     private var createListButton: some View {
@@ -75,7 +83,7 @@ struct MyListsView: View {
             observed.handleCreateList()
         }
         .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .padding(.bottom, 20)
     }
     
     // MARK: - Swipe actions

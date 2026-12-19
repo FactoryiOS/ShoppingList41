@@ -34,4 +34,32 @@ extension ListItem {
         completedCount: 10,
         totalCount: 20
     )
+    
+    /// Моковые списки для превью и главного экрана.
+    static let mockLists: [ListItem] = [
+        ListItem(
+            id: UUID(),
+            title: "Новый год",
+            icon: .calendarNumber,
+            color: .blue,
+            completedCount: 10,
+            totalCount: 20
+        ),
+        ListItem(
+            id: UUID(),
+            title: "Кошке",
+            icon: .paw,
+            color: .green,
+            completedCount: 1,
+            totalCount: 4
+        ),
+        ListItem(
+            id: UUID(),
+            title: "Вечеринка малого",
+            icon: .gameController,
+            color: .yellow,
+            completedCount: 9,
+            totalCount: 20
+        )
+    ]
 }

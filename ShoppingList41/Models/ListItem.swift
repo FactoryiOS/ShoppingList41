@@ -8,7 +8,7 @@
 import SwiftUI
 
 /// Модель элемента списка покупок.
-struct ListItem: Identifiable, Equatable, Sendable {
+nonisolated struct ListItem: Identifiable, Equatable, Sendable {
     let id: UUID
     let title: String
     let icon: SLIcon
@@ -24,7 +24,7 @@ struct ListItem: Identifiable, Equatable, Sendable {
 
 // MARK: - Mock
 
-extension ListItem {
+nonisolated extension ListItem {
     /// Моковый элемент для превью.
     static let mock = ListItem(
         id: UUID(),

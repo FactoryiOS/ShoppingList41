@@ -15,11 +15,6 @@ nonisolated struct ListItem: Identifiable, Equatable, Sendable {
     let color: ColorOption
     let completedCount: Int
     let totalCount: Int
-    
-    /// Текст счётчика для ячейки, например `"10/20"`.
-    var progressText: String {
-        "\(completedCount)/\(totalCount)"
-    }
 }
 
 // MARK: - Mock

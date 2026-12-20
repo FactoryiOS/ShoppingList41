@@ -118,10 +118,22 @@ struct MyListsView: View {
 
 // MARK: - Preview
 
-#Preview("Empty") {
+#Preview("EmptyLight") {
     MyListsView(lists: [])
+        .preferredColorScheme(.light)
 }
 
-#Preview("Data") {
+#Preview("EmptyDark") {
+    MyListsView(lists: [])
+        .preferredColorScheme(.dark)
+}
+
+#Preview("DataLight") {
     MyListsView(lists: ListItem.mockLists)
+        .preferredColorScheme(.light)
+}
+
+#Preview("DataDark") {
+    MyListsView(lists: ListItem.mockLists)
+        .preferredColorScheme(.dark)
 }

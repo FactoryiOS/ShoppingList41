@@ -53,17 +53,24 @@ struct WelcomeView: View {
             VStack(spacing: 12) {
                 Text("Никогда не забывайте,\nчто нужно купить")
                     .font(SLFonts.title2)
-                    .frame(minHeight: 56)
+                    .frame(minHeight: Constants.subtitleMinHeight)
 
                 Text("Создавайте списки\nи не переживайте о покупках")
                     .font(SLFonts.body)
-                    .frame(minHeight: 44)
+                    .frame(minHeight: Constants.descriptionMinHeight)
             }
             .lineSpacing(2)
             .foregroundStyle(Color(.slPrimaryText))
         }
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    // MARK: - Constants
+
+    private enum Constants {
+        static let subtitleMinHeight: CGFloat = 56
+        static let descriptionMinHeight: CGFloat = 44
     }
 }
 

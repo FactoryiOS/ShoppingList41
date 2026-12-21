@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct ShoppingItemCell: View {
+    @Environment(\.colorScheme) private var colorScheme
+    
     let item: ShoppingItem
     
     private var checkboxIcon: String {
@@ -8,7 +10,11 @@ struct ShoppingItemCell: View {
     }
     
     private var checkboxColor: Color {
-        item.isPurchased ? Color(.slTurquoise) : Color(.slGreyList)
+        if item.isPurchased {
+            return Color(.slWhite)
+        }
+
+        return colorScheme == .dark ? Color(.slGrey80) : Color(.slGreyList)
     }
     
     private var textColor: Color {
@@ -22,20 +28,20 @@ struct ShoppingItemCell: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 24, height: 24)
-                .foregroundStyle(checkboxColor)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(checkboxColor, Color(.slTurquoise))
                 .frame(width: 44, height: 44)
             
             Text(item.name)
-                .frame(height: 22)
             
             Spacer()
             
             Text("\(item.quantity, format: .number) \(item.unit.rawValue)")
-                .frame(height: 22)
-            
         }
+        .padding(.vertical, 4)
         .font(SLFonts.body)
         .foregroundStyle(textColor)
+        .lineLimit(1)
     }
 }
 

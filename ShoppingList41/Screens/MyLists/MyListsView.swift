@@ -112,7 +112,7 @@ struct MyListsView: View {
         } label: {
             Image(systemName: "square.and.pencil")
         }
-        .tint(Color(.slGreyButton))
+        .tint(Color(.slSystemGrey))
     }
 }
 

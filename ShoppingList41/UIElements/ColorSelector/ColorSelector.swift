@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ColorSelector: View {
     @Binding var selection: ColorOption?
+    var title: String = "Выберите цвет"
     var columnsCount: Int = Constants.defaultColumnsCount
 
     private var columns: [GridItem] {
@@ -13,7 +14,7 @@ struct ColorSelector: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Выберите цвет")
+            Text(title)
                 .font(SLFonts.callout)
                 .foregroundStyle(Color(.slPrimaryText))
 
@@ -66,9 +67,9 @@ struct ColorSelector: View {
 
 // MARK: - ColorOption
 enum ColorOption: String, CaseIterable, Identifiable {
+    case blue = "SLBlue"
     case green = "SLGreen"
     case purple = "SLPurple"
-    case blue = "SLBlue"
     case red = "SLRed"
     case yellow = "SLYellow"
 

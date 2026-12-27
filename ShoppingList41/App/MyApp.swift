@@ -8,7 +8,6 @@ struct MyApp: App {
         WindowGroup {
             if appState.isShowingWelcome {
                 WelcomeView(onStart: appState.handleStart)
-                    .onAppear(perform: appState.handleWelcomeAppear)
             } else {
                 MyListsView()
             }

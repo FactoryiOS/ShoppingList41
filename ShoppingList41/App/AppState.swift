@@ -11,17 +11,20 @@ import Observation
 @MainActor
 @Observable
 final class AppState {
-    private(set) var isShowingWelcome = !UserDefaults.standard.bool(forKey: Keys.hasShownWelcome)
+    private(set) var isShowingWelcome: Bool
+    private let userDefaults: UserDefaults
 
-    func handleWelcomeAppear() {
-        UserDefaults.standard.set(true, forKey: Keys.hasShownWelcome)
+    init(userDefaults: UserDefaults = .standard) {
+        self.userDefaults = userDefaults
+        isShowingWelcome = !userDefaults.bool(forKey: Keys.hasCompletedWelcome)
     }
 
     func handleStart() {
+        userDefaults.set(true, forKey: Keys.hasCompletedWelcome)
         isShowingWelcome = false
     }
 
     private enum Keys {
-        static let hasShownWelcome = "hasShownWelcome"
+        static let hasCompletedWelcome = "hasCompletedWelcome"
     }
 }

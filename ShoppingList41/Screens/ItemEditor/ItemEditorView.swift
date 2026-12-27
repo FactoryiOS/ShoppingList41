@@ -14,13 +14,25 @@ struct ItemEditorView: View {
         var unit: MeasurementUnit = .piece
     }
 
+    struct ValidatedDraft {
+        let name: String
+        let quantity: Double
+        let unit: MeasurementUnit
+    }
+
+    private enum Field {
+        case name
+        case quantity
+    }
+
     @Environment(\.dismiss) private var dismiss
     @State private var draft: Draft
+    @FocusState private var focusedField: Field?
 
     private let isEditing: Bool
-    private let onDone: (Draft) -> Void
+    private let onDone: (ValidatedDraft) -> Void
 
-    init(item: Draft? = nil, onDone: @escaping (Draft) -> Void) {
+    init(item: Draft? = nil, onDone: @escaping (ValidatedDraft) -> Void) {
         _draft = State(initialValue: item ?? Draft())
         isEditing = item != nil
         self.onDone = onDone
@@ -31,9 +43,11 @@ struct ItemEditorView: View {
             header
 
             SLTextField(placeholder: Constants.name, text: $draft.name)
+                .focused($focusedField, equals: .name)
 
             HStack(spacing: 16) {
                 SLTextField(placeholder: Constants.quantity, text: $draft.quantity)
+                    .focused($focusedField, equals: .quantity)
                     .keyboardType(.decimalPad)
                     .frame(maxWidth: .infinity)
 
@@ -43,7 +57,11 @@ struct ItemEditorView: View {
         .padding(.horizontal, 16)
         .padding(.top, 20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Color(.slBackground))
+        .background {
+            Color(.slBackground)
+                .ignoresSafeArea()
+                .onTapGesture { focusedField = nil }
+        }
         .presentationDragIndicator(.visible)
     }
 
@@ -107,7 +125,7 @@ struct ItemEditorView: View {
 
     // MARK: - Validation
 
-    private var validatedDraft: Draft? {
+    private var validatedDraft: ValidatedDraft? {
         let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
         let quantity = draft.quantity
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -121,9 +139,9 @@ struct ItemEditorView: View {
             return nil
         }
 
-        return Draft(
+        return ValidatedDraft(
             name: name,
-            quantity: quantity,
+            quantity: value,
             unit: draft.unit
         )
     }

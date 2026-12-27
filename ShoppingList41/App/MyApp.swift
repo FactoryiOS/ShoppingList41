@@ -1,9 +1,16 @@
 import SwiftUI
 
-@main struct MyApp: App {
+@main
+struct MyApp: App {
+    @State private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
-            MyListsView()
+            if appState.isShowingWelcome {
+                WelcomeView(onStart: appState.handleStart)
+            } else {
+                MyListsView()
+            }
         }
     }
 }

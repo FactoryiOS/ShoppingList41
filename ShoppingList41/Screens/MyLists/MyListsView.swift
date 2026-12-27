@@ -10,7 +10,8 @@ import SwiftUI
 /// Главный экран «Мои списки».
 struct MyListsView: View {
     @State private var observed: MyListsViewObserved
-    
+    @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .system
+
     init(lists: [ListItem] = ListItem.mockLists) {
         _observed = State(initialValue: MyListsViewObserved(lists: lists))
     }
@@ -35,6 +36,7 @@ struct MyListsView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .preferredColorScheme(selectedTheme.colorScheme)
     }
     
     // MARK: - Subviews
@@ -45,13 +47,38 @@ struct MyListsView: View {
                 .font(SLFonts.largeTitle)
                 .fontWeight(.bold)
                 .foregroundStyle(Color(.slPrimaryText))
-            
+
             Spacer()
+
+            themeMenu
         }
         .padding(.horizontal, 16)
         .padding(.top, 5)
     }
     
+    private var themeMenu: some View {
+        Menu {
+            Menu {
+                Picker("Тема", selection: $selectedTheme) {
+                    ForEach(AppTheme.allCases, id: \.self) { theme in
+                        Text(theme.title)
+                            .tag(theme)
+                    }
+                }
+                .pickerStyle(.inline)
+            } label: {
+                Label("Установить тему", systemImage: "circle.lefthalf.filled")
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .font(SLFonts.title2)
+                .foregroundStyle(Color(.slPrimaryText))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel("Настройки")
+    }
+
     private var listsView: some View {
         List {
             ForEach(observed.lists) { item in

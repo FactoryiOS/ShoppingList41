@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SLIconSelector: View {
-    @Binding var selection: SLIcon
+    @Binding var selection: SLIcon?
     let selectionColor: Color
     var icons: [SLIcon] = SLIcon.allCases
     var columnsCount: Int = Constants.defaultColumnsCount
@@ -73,14 +73,14 @@ struct SLIconSelector: View {
 }
 
 #Preview("Light") {
-    @Previewable @State var selection: SLIcon = .snow
+    @Previewable @State var selection: SLIcon?
     SLIconSelector(selection: $selection, selectionColor: Color(.slBlue))
         .padding()
         .background(Color(.slBackground))
 }
 
 #Preview("Dark") {
-    @Previewable @State var selection: SLIcon = .cart
+    @Previewable @State var selection: SLIcon? = .cart
     SLIconSelector(selection: $selection, selectionColor: Color(.slBlue))
         .padding()
         .background(Color(.slBackground)).preferredColorScheme(.dark)

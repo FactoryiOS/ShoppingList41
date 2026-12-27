@@ -10,10 +10,11 @@ import SwiftUI
 /// Главный экран «Мои списки».
 struct MyListsView: View {
     @State private var observed: MyListsViewObserved
-    @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .system
+    @Binding private var selectedTheme: AppTheme
 
-    init(lists: [ListItem] = ListItem.mockLists) {
+    init(lists: [ListItem] = ListItem.mockLists, selectedTheme: Binding<AppTheme>) {
         _observed = State(initialValue: MyListsViewObserved(lists: lists))
+        _selectedTheme = selectedTheme
     }
     
     var body: some View {
@@ -36,7 +37,6 @@ struct MyListsView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
-        .preferredColorScheme(selectedTheme.colorScheme)
     }
     
     // MARK: - Subviews
@@ -146,21 +146,29 @@ struct MyListsView: View {
 // MARK: - Preview
 
 #Preview("EmptyLight") {
-    MyListsView(lists: [])
-        .preferredColorScheme(.light)
+    @Previewable @State var theme: AppTheme = .light
+
+    MyListsView(lists: [], selectedTheme: $theme)
+        .preferredColorScheme(theme.colorScheme)
 }
 
 #Preview("EmptyDark") {
-    MyListsView(lists: [])
-        .preferredColorScheme(.dark)
+    @Previewable @State var theme: AppTheme = .dark
+
+    MyListsView(lists: [], selectedTheme: $theme)
+        .preferredColorScheme(theme.colorScheme)
 }
 
 #Preview("DataLight") {
-    MyListsView(lists: ListItem.mockLists)
-        .preferredColorScheme(.light)
+    @Previewable @State var theme: AppTheme = .light
+
+    MyListsView(lists: ListItem.mockLists, selectedTheme: $theme)
+        .preferredColorScheme(theme.colorScheme)
 }
 
 #Preview("DataDark") {
-    MyListsView(lists: ListItem.mockLists)
-        .preferredColorScheme(.dark)
+    @Previewable @State var theme: AppTheme = .dark
+
+    MyListsView(lists: ListItem.mockLists, selectedTheme: $theme)
+        .preferredColorScheme(theme.colorScheme)
 }

@@ -101,22 +101,24 @@ struct ShoppingListView: View {
     }
     
     // MARK: - Swipe actions
-    
+
     private func deleteSwipeButton(for item: ShoppingItem) -> some View {
         Button(role: .destructive) {
             observed.handleDeleteItem(item)
         } label: {
             Label(Constants.deleteTitle, systemImage: Constants.deleteIcon)
         }
+        .labelStyle(.iconOnly)
         .tint(Color(.slSystemRed))
     }
-    
+
     private func editSwipeButton(for item: ShoppingItem) -> some View {
         Button {
             observed.handleEditItem(item)
         } label: {
             Label(Constants.editTitle, systemImage: Constants.editIcon)
         }
+        .labelStyle(.iconOnly)
         .tint(Color(.slSystemGrey))
     }
     
